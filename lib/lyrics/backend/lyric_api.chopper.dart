@@ -19,10 +19,10 @@ final class _$LyricService extends LyricService {
   final Type definitionType = LyricService;
 
   @override
-  Future<Response<dynamic>> getLyrics({
-    required String trackName,
-    required String artistName,
-    required String albumName,
+  Future<Response<dynamic>> _getCachedLyrics({
+    required String? trackName,
+    required String? artistName,
+    required String? albumName,
   }) {
     final Uri $url = Uri.parse('/api/get-cached');
     final Map<String, dynamic> $params = <String, dynamic>{
@@ -40,10 +40,10 @@ final class _$LyricService extends LyricService {
   }
 
   @override
-  Future<Response<dynamic>> getUncachedLyrics({
-    required String trackName,
-    required String artistName,
-    required String albumName,
+  Future<Response<dynamic>> _getUncachedLyrics({
+    required String? trackName,
+    required String? artistName,
+    required String? albumName,
   }) {
     final Uri $url = Uri.parse('/api/get');
     final Map<String, dynamic> $params = <String, dynamic>{

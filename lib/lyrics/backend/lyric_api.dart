@@ -6,17 +6,17 @@ part 'lyric_api.chopper.dart';
 @ChopperApi(baseUrl: '/api')
 abstract class LyricService extends ChopperService {
   @GET(path: "/get-cached")
-  Future<Response> getLyrics({
-    @Query('track_name') required String trackName,
-    @Query('artist_name') required String artistName,
-    @Query('album_name') required String albumName,
+  Future<Response> _getCachedLyrics({
+    @Query('track_name') required String? trackName,
+    @Query('artist_name') required String? artistName,
+    @Query('album_name') required String? albumName,
   });
 
   @GET(path: "/get")
-  Future<Response> getUncachedLyrics({
-    @Query('track_name') required String trackName,
-    @Query('artist_name') required String artistName,
-    @Query('album_name') required String albumName,
+  Future<Response> _getUncachedLyrics({
+    @Query('track_name') required String? trackName,
+    @Query('artist_name') required String? artistName,
+    @Query('album_name') required String? albumName,
   });
 
   @GET(path: '/search')
@@ -25,6 +25,29 @@ abstract class LyricService extends ChopperService {
     @Query('artist_name') String? artistName,
     @Query('album_name') String? albumName,
   });
+
+  Future<Response<dynamic>> getLyrics({
+    required String? trackName,
+    required String? artistName,
+    required String? albumName,
+  }) async {
+    final Response<dynamic> cachedLyrics = await _getCachedLyrics(
+      trackName: trackName,
+      artistName: artistName,
+      albumName: albumName,
+    );
+
+
+    if (cachedLyrics.statusCode.isSuccessfulStatusCode) {
+      return cachedLyrics;
+    }
+
+    return _getUncachedLyrics(
+      trackName: trackName,
+      artistName: artistName,
+      albumName: albumName,
+    );
+  }
 
   static LyricService create() {
     final ChopperClient client = ChopperClient(

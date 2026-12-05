@@ -39,10 +39,11 @@ class LyricsGetter extends _$LyricsGetter {
     }
 
     final LyricService lyricService = LyricService.create();
+
     final Response<dynamic> lyrics = await lyricService.getLyrics(
       trackName: currentSong.name,
       artistName: currentSong.artist,
-      albumName: currentSong.album.toString(),
+      albumName: currentSong.album?.name,
     );
 
     // Checks to see if there are any synced lyrics

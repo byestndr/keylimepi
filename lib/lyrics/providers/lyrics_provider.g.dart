@@ -33,7 +33,7 @@ final class LyricsGetterProvider
   LyricsGetter create() => LyricsGetter();
 }
 
-String _$lyricsGetterHash() => r'd6091a6dec1ccfd6a6179a49e0fa52f936cde31f';
+String _$lyricsGetterHash() => r'9b97caf633cfb9b8847d984d57b20524285a7217';
 
 abstract class _$LyricsGetter extends $AsyncNotifier<List<LyricLine>?> {
   FutureOr<List<LyricLine>?> build();
