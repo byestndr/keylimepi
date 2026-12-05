@@ -46,7 +46,7 @@ abstract class _$SeekbarTimer extends $Notifier<int> {
   int build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<int, int>;
     final element =
         ref.element
@@ -56,7 +56,7 @@ abstract class _$SeekbarTimer extends $Notifier<int> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -91,7 +91,7 @@ abstract class _$GetNewSeekbarPosition extends $AsyncNotifier<void> {
   FutureOr<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element =
         ref.element
@@ -101,7 +101,7 @@ abstract class _$GetNewSeekbarPosition extends $AsyncNotifier<void> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -137,13 +137,13 @@ final class SeekbarPositionProvider
   }
 }
 
-String _$seekbarPositionHash() => r'd3fa3cb5ece964d5e22b31c92117eff1dc90a81f';
+String _$seekbarPositionHash() => r'b195cb0582a40a370491b665d47b257d76fc6428';
 
 abstract class _$SeekbarPosition extends $Notifier<SeekbarTime> {
   SeekbarTime build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<SeekbarTime, SeekbarTime>;
     final element =
         ref.element
@@ -153,7 +153,7 @@ abstract class _$SeekbarPosition extends $Notifier<SeekbarTime> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

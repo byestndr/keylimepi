@@ -47,7 +47,7 @@ abstract class _$UserSettings extends $Notifier<UserValues> {
   UserValues build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<UserValues, UserValues>;
     final element =
         ref.element
@@ -57,6 +57,6 @@ abstract class _$UserSettings extends $Notifier<UserValues> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

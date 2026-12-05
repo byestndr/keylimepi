@@ -176,7 +176,7 @@ class SeekbarPosition extends _$SeekbarPosition {
         state.maxPosition.inMilliseconds) {
       newPosition = state.currentPosition.inMilliseconds + 200;
     } else {
-      newPosition = state.currentPosition.inMilliseconds;
+      newPosition = state.maxPosition.inMilliseconds;
     }
 
     state = SeekbarTime(

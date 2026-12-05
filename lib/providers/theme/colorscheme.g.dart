@@ -39,7 +39,7 @@ abstract class _$appColorScheme extends $AsyncNotifier<ColorScheme> {
   FutureOr<ColorScheme> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<ColorScheme>, ColorScheme>;
     final element =
         ref.element
@@ -49,7 +49,7 @@ abstract class _$appColorScheme extends $AsyncNotifier<ColorScheme> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

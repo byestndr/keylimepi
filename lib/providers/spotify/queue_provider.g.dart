@@ -39,7 +39,7 @@ abstract class _$SpotifyQueue extends $AsyncNotifier<List<SpotifyQueueItem>> {
   FutureOr<List<SpotifyQueueItem>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<List<SpotifyQueueItem>>, List<SpotifyQueueItem>>;
@@ -54,6 +54,6 @@ abstract class _$SpotifyQueue extends $AsyncNotifier<List<SpotifyQueueItem>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

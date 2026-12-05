@@ -39,7 +39,7 @@ abstract class _$LyricSearch extends $AsyncNotifier<List<dynamic>> {
   FutureOr<List<dynamic>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<dynamic>>, List<dynamic>>;
     final element =
         ref.element
@@ -49,7 +49,7 @@ abstract class _$LyricSearch extends $AsyncNotifier<List<dynamic>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -91,7 +91,7 @@ abstract class _$LyricSearchFilter extends $Notifier<SearchFilter> {
   SearchFilter build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<SearchFilter, SearchFilter>;
     final element =
         ref.element
@@ -101,6 +101,6 @@ abstract class _$LyricSearchFilter extends $Notifier<SearchFilter> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
